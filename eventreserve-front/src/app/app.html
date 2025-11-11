@@ -102,6 +102,65 @@
     </div>
   </section>
  
+  <section id="booking" class="booking">
+    <div class="container">
+      <h2>Réserver un événement</h2>
+      <p class="booking-sub">Sélectionnez vos dates sur le calendrier puis complétez le formulaire.</p>
+      <div class="booking-grid">
+        <div class="calendar-card">
+          <div id="calendar"></div>
+        </div>
+        <form class="form-card" id="booking-form">
+          <div class="field">
+            <label for="name">Nom complet</label>
+            <input id="name" name="name" type="text" placeholder="Votre nom" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="vous@exemple.com" required />
+          </div>
+          <div class="field">
+            <label for="phone">Téléphone</label>
+            <input id="phone" name="phone" type="tel" placeholder="+32 ..." />
+          </div>
+          <div class="field">
+            <label>Type d’événement</label>
+            <div class="segmented" role="radiogroup" aria-label="Type d’événement">
+              <input type="radio" id="type-corporate" name="type" value="corporate" checked>
+              <label for="type-corporate">Corporate</label>
+              <input type="radio" id="type-conference" name="type" value="conference">
+              <label for="type-conference">Conférence</label>
+              <input type="radio" id="type-gala" name="type" value="gala">
+              <label for="type-gala">Gala</label>
+              <input type="radio" id="type-activation" name="type" value="activation">
+              <label for="type-activation">Brand activation</label>
+              <input type="radio" id="type-autre" name="type" value="autre">
+              <label for="type-autre">Autre</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="location">Lieu (ville/adresse)</label>
+            <input id="location" name="location" type="text" placeholder="Bruxelles..." />
+          </div>
+          <div class="field">
+            <label for="attendees">Nombre de participants</label>
+            <input id="attendees" name="attendees" type="number" min="1" placeholder="100" />
+          </div>
+          <div class="field">
+            <label for="dates">Dates sélectionnées</label>
+            <input id="dates" name="dates" type="text" placeholder="Choisissez des dates sur le calendrier" readonly required />
+          </div>
+          <div class="field">
+            <label for="notes">Détails / besoins</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Brief, contraintes, horaires..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+          <p class="form-hint">Nous vous recontactons rapidement pour confirmer la disponibilité.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+ 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>© Le Service d’Or</div>

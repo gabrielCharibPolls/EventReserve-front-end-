@@ -6,8 +6,61 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/main.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
 </head>
 <body>
   <app-root></app-root>
+  <script>
+    (function () {
+      function initCalendarOnce() {
+        var calEl = document.getElementById('calendar');
+        if (!calEl || !window.FullCalendar) return false;
+        if (calEl.__inited) return true;
+        var calendar = new FullCalendar.Calendar(calEl, {
+          initialView: 'dayGridMonth',
+          selectable: true,
+          selectMirror: true,
+          longPressDelay: 0,
+          select: function(info) {
+            var input = document.getElementById('dates');
+            if (input) {
+              var start = info.startStr;
+              var end = info.endStr; // exclusive
+              input.value = start + ' → ' + new Date(new Date(info.end).getTime() - 86400000).toISOString().slice(0,10);
+            }
+          },
+          unselect: function() {
+            var input = document.getElementById('dates');
+            if (input) input.value = '';
+          },
+          headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: ''
+          }
+        });
+        calendar.render();
+        calEl.__inited = true;
+        return true;
+      }
+      function tryInit() {
+        if (initCalendarOnce()) return;
+        var obs = new MutationObserver(function() {
+          if (initCalendarOnce()) obs.disconnect();
+        });
+        obs.observe(document.body, { childList: true, subtree: true });
+        // Fallback: poll a few times in case neither observer nor DOM events catch the moment
+        var attempts = 0;
+        var iv = setInterval(function() {
+          attempts++;
+          if (initCalendarOnce() || attempts > 30) clearInterval(iv);
+        }, 100);
+      }
+      window.addEventListener('load', tryInit);
+      document.addEventListener('DOMContentLoaded', tryInit);
+      tryInit();
+    })();
+  </script>
 </body>
 </html>
