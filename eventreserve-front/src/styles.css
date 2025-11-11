@@ -1,0 +1,253 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #0a0a0a;
+  --card: #131313;
+  --muted: #b9b9b9;
+  --text: #ffffff;
+  --primary: #d4af37; /* gold */
+  --primary-700: #b4902e;
+  --accent: #f0d879; /* soft gold */
+  --border: #202020;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  padding: 0 20px;
+  margin: 0 auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: saturate(180%) blur(10px);
+  background: rgba(11, 13, 18, 0.7);
+  border-bottom: 1px solid var(--border);
+}
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.nav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nav-link {
+  color: var(--text);
+  text-decoration: none;
+  opacity: 0.9;
+}
+.nav-link:hover {
+  opacity: 1;
+}
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  background: transparent;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border: none;
+  color: #111;
+  font-weight: 600;
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.hero {
+  padding: 88px 0 64px;
+  background:
+    radial-gradient(1200px 400px at 50% -100px, rgba(212, 175, 55, 0.18), transparent 70%),
+    radial-gradient(800px 300px at 20% 0, rgba(240, 216, 121, 0.12), transparent 60%);
+  border-bottom: 1px solid var(--border);
+}
+.hero-content {
+  text-align: center;
+}
+.hero h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+.hero p {
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+.hero-cta {
+  display: inline-flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+section {
+  padding: 64px 0;
+}
+h2 {
+  font-size: 28px;
+  margin: 0 0 20px;
+}
+
+.services .cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.08);
+}
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: var(--accent);
+}
+.card p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+.link {
+  color: var(--accent);
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+.why .grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.why-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: border-color 160ms ease;
+}
+.why-item:hover {
+  border-color: var(--primary);
+}
+.why-item h4 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--primary);
+}
+.why-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.testimonials .quotes {
+  display: grid;
+  gap: 12px;
+}
+.testimonials blockquote {
+  margin: 0;
+  padding: 16px;
+  border-left: 3px solid var(--primary);
+  background: var(--card);
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.events .event-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+.events .event-list li {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  margin-bottom: 8px;
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  background: #0a0a0a;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-links {
+  display: flex;
+  gap: 12px;
+}
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.footer-links a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 960px) {
+  .services .cards {
+    grid-template-columns: 1fr;
+  }
+  .why .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .why .grid {
+    grid-template-columns: 1fr;
+  }
+  .nav {
+    display: none;
+  }
+}
